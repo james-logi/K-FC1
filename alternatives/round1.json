@@ -1,0 +1,16 @@
+{
+  "batch": "round1",
+  "base": {"scenario": "S2"},
+  "alternatives": [
+    {"name": "R1_A0_B0", "desc": "벤더 기준안 B0 (S2)"},
+    {"name": "R1_A1_preempt", "desc": "[무비용] 19시 선제 교체(롤 잔량<90%, 패드>50%)",
+     "policy": {"preempt_hours": [19], "preempt_roll_frac": 0.9, "preempt_pad_frac": 0.5}},
+    {"name": "R1_A2_wip10", "desc": "[무비용] WIP 6→10", "wip": 10},
+    {"name": "R1_A3_night1", "desc": "야간 기술인력 1명", "staff_night": 1},
+    {"name": "R1_A4_splicer", "desc": "롤 스플라이서 10대", "splicer": true},
+    {"name": "R1_A5_spl_night1", "desc": "스플라이서 + 야간 1명", "splicer": true, "staff_night": 1},
+    {"name": "R1_A6_combo", "desc": "스플라이서 + 야간 1명 + 선제 교체 + WIP 10",
+     "splicer": true, "staff_night": 1, "wip": 10,
+     "policy": {"preempt_hours": [19], "preempt_roll_frac": 0.9, "preempt_pad_frac": 0.5}}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "batch": "round3",
+  "base": {"scenario": "S2", "splicer": true, "staff_night": 1, "wip": 14,
+           "policy": {"preempt_hours": [19], "preempt_roll_frac": 0.9, "preempt_pad_frac": 0.5},
+           "stations": {"P02": "S", "P04": "M", "P06": "S", "P08": "L", "P10": "L",
+                        "P12": "M", "P14": "S", "P16": "L", "P18": "S", "P20": "M"}},
+  "alternatives": [
+    {"name": "R3_C1_B2_gripper", "desc": "B2(재배분 L3) + 그리퍼", "gripper": true},
+    {"name": "R3_C2_B2_rb150", "desc": "B2 + 로봇 150대", "n_robots": 150},
+    {"name": "R3_C3_st12rb150_grip", "desc": "스테이션 12대(S5/M4/L3) + 로봇 150 + 그리퍼", "n_robots": 150, "gripper": true,
+     "stations": {"P02": "S", "P04": "M", "P06": "S", "P08": "L", "P10": "S", "P11": "L",
+                  "P12": "M", "P14": "S", "P15": "M", "P16": "L", "P18": "S", "P20": "M"}},
+    {"name": "R3_G35_B2", "desc": "[G35 미리보기] B2", "scenario": "G35"},
+    {"name": "R3_G35_st12rb150", "desc": "[G35 미리보기] 스테이션 12대 + 로봇 150", "scenario": "G35", "n_robots": 150,
+     "stations": {"P02": "S", "P04": "M", "P06": "S", "P08": "L", "P10": "S", "P11": "L",
+                  "P12": "M", "P14": "S", "P15": "M", "P16": "L", "P18": "S", "P20": "M"}}
+  ]
+}

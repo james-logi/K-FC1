@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+out/web_jobs/
+out/runs/*/orders_result.csv
+.DS_Store
+Thumbs.db

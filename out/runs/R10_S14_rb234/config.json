@@ -1,0 +1,62 @@
+{
+  "name": "R10_S14_rb234",
+  "scenario": "G35",
+  "stations": {
+    "P02": "S",
+    "P04": "M",
+    "P06": "S",
+    "P07": "L",
+    "P08": "L",
+    "P10": "L",
+    "P11": "S",
+    "P12": "M",
+    "P13": "S",
+    "P14": "S",
+    "P15": "M",
+    "P16": "L",
+    "P18": "S",
+    "P20": "M"
+  },
+  "n_robots": 234,
+  "rented_robots": 0,
+  "rent_months": 1,
+  "chargers": [
+    "C01",
+    "C03",
+    "C04",
+    "C06",
+    "C08",
+    "C09",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C16",
+    "C17",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28",
+    "C30"
+  ],
+  "wip": 10,
+  "staff_day": 2,
+  "staff_night": 1,
+  "splicer": true,
+  "gripper": true,
+  "seed": 20261111,
+  "g35": true,
+  "record_log": false,
+  "policy": {
+    "preempt_hours": [
+      19
+    ],
+    "preempt_roll_frac": 0.9,
+    "preempt_pad_frac": 0.5
+  }
+}

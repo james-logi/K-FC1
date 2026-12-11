@@ -1,0 +1,17 @@
+﻿장비,항목,값,단위,근거
+Exotec Skypod (Next Gen),로봇 주행 속도,최대 4,m/s,제조사 공개 사양
+Exotec Skypod (Next Gen),랙 최대 높이,최대 14 (본 센터 설계 12),m,제조사 공개 사양 / 본 문제 설계값
+Exotec Skypod (Next Gen),로봇 적재 중량,30,kg,제조사 공개 사양
+Exotec Skypod (Next Gen),충전,가동 1시간당 약 5분 충전,-,제조사 공개 사양
+Exotec Skypod (Next Gen),스테이션 처리능력(작업자 기준),최대 600,bins/h,제조사 공개 사양 (사람 작업자 기준)
+Exotec Skypod (Next Gen),빈(bin) 외형,650 × 450,mm,"제조사 공개 사양, 내부 유효 600×400×280 가정"
+Exotec Skypod (Next Gen),가용률,99% 이상 (글로벌 운영 실적),-,제조사 발표
+CMES 피스피킹 셀 (FANUC CRX-10iA 기반),처리능력,600+,UPH,공개 데모 자료(로봇 피킹+자동 bag 셀)
+CMES 피스피킹 셀 (FANUC CRX-10iA 기반),파지 성공률(벤더 주장),99% 이상,%,벤더 제안서 — 벤더 표준 시험세트(박스형 위주) 기준
+CMES 피스피킹 셀 (FANUC CRX-10iA 기반),취급 한계(본 문제 가정),"상품 3,000 g 이하, 최대 변 450 mm 이하, 파손주의 상품 제외",-,흡착 그리퍼 기준 가정
+PAC Machinery Rollbag R3200XL Fulfillment,공칭 속도,최대 60,bags/min,제조사 공개 사양(인쇄·로봇 투입 없는 조건)
+PAC Machinery Rollbag R3200XL Fulfillment,bag 최대 크기,22 × 36,inch,제조사 공개 사양
+PAC Machinery Rollbag R3200XL Fulfillment,실링바 개구,최대 11,inch,제조사 공개 사양
+PAC Machinery Rollbag R3200XL Fulfillment,로봇 연동·송장 인쇄 시 사이클,4.5 (약 13 bags/min),s/bag,본 문제 표준값
+PAC Machinery Rollbag R3200XL Fulfillment,롤당 bag 수 (S/M/L),"2,500 / 1,800 / 1,200",bags,본 문제 가정
+PAC Machinery Rollbag R3200XL Fulfillment,자동 롤 스플라이서(옵션),예비 롤 자동 전환 30 s,-,본 문제 가정 옵션

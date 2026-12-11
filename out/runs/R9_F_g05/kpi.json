@@ -1,0 +1,157 @@
+{
+  "name": "R9_F_g05",
+  "scenario": "G35",
+  "orders": 310266,
+  "on_time_pct_week": 100.0,
+  "late_orders": 0,
+  "exceptions": 32,
+  "days": {
+    "11/09": {
+      "on_time_pct": 100.0,
+      "W4_on_time_pct": 100.0,
+      "last_done": "11/10 00:01"
+    },
+    "11/10": {
+      "on_time_pct": 100.0,
+      "W4_on_time_pct": 100.0,
+      "last_done": "11/11 00:01"
+    },
+    "11/11": {
+      "on_time_pct": 100.0,
+      "W4_on_time_pct": 100.0,
+      "last_done": "11/12 03:01"
+    },
+    "11/12": {
+      "on_time_pct": 100.0,
+      "W4_on_time_pct": 100.0,
+      "last_done": "11/13 00:02"
+    },
+    "11/13": {
+      "on_time_pct": 100.0,
+      "W4_on_time_pct": 100.0,
+      "last_done": "11/14 00:01"
+    },
+    "11/14": {
+      "on_time_pct": 100.0,
+      "W4_on_time_pct": 100.0,
+      "last_done": "11/15 00:01"
+    },
+    "11/15": {
+      "on_time_pct": 100.0,
+      "W4_on_time_pct": 100.0,
+      "last_done": "11/16 00:01"
+    },
+    "11/16": {
+      "on_time_pct": 100.0,
+      "W4_on_time_pct": NaN,
+      "last_done": "11/16 00:15"
+    }
+  },
+  "peak_window_1111": {
+    "window": "11/11 12:00~16:00",
+    "units": 20734,
+    "station_effective_uph": 518.4,
+    "arm_pct": {
+      "가동": 93.6,
+      "공급대기": 5.4,
+      "bag대기": 0.9,
+      "정지": 0.0
+    },
+    "robot_pct": {
+      "작업": 83.5,
+      "충전": 8.0,
+      "유휴": 8.5,
+      "고장": 0.0
+    },
+    "charger_util_pct": 78.4,
+    "station_queue_avg": {
+      "P02": 2.47,
+      "P04": 4.14,
+      "P06": 2.59,
+      "P08": 9.22,
+      "P10": 9.23,
+      "P12": 4.16,
+      "P14": 2.52,
+      "P16": 9.6,
+      "P18": 2.52,
+      "P20": 4.05
+    }
+  },
+  "last_order_done": "11/16 00:15",
+  "staff_jobs": 325,
+  "capex": {
+    "rack_bins": 143.0,
+    "robots": 153.0,
+    "stations": 83.0,
+    "chargers": 3.2,
+    "options": 8.3,
+    "hw_total": 390.5,
+    "sw_integration": 46.86,
+    "capex": 437.4,
+    "within_phase1_limit": true
+  },
+  "opex": {
+    "maintenance": 12.38,
+    "staff": 5.0,
+    "bags": 17.41,
+    "robot_rent": 0.0,
+    "opex": 34.8,
+    "bag_week_factor": 0.8263,
+    "weekly_bags": {
+      "S": 127731,
+      "M": 89403,
+      "L": 93114
+    },
+    "opex_if_every_week_like_measured": 38.4
+  },
+  "events": 2659027,
+  "elapsed_s": 239.7,
+  "s2": {
+    "4-3_night_stop_station_hours": {
+      "롤": 0.5,
+      "잼": 3.7,
+      "로봇팔고장": 0.5,
+      "패드": 0.0
+    },
+    "stop_station_hours_all": {
+      "롤": 6.3,
+      "잼": 8.7,
+      "로봇팔고장": 0.6,
+      "패드": 1.2
+    },
+    "4-4_exceptions_per_day": 4.0,
+    "4-4_interventions_per_day": 40.6,
+    "night_interventions_per_day": 12.8,
+    "interventions_by_job": {
+      "로봇 고장(TECH)": {
+        "야간": 5,
+        "주간": 9
+      },
+      "로봇팔 고장(TECH)": {
+        "야간": 2,
+        "주간": 0
+      },
+      "롤 선제 교체": {
+        "야간": 0,
+        "주간": 51
+      },
+      "스플라이서 롤 재장전": {
+        "야간": 54,
+        "주간": 94
+      },
+      "예외 주문 수작업 완결": {
+        "야간": 16,
+        "주간": 16
+      },
+      "잼(TECH)": {
+        "야간": 25,
+        "주간": 38
+      },
+      "패드 선제 교체": {
+        "야간": 0,
+        "주간": 15
+      }
+    },
+    "staff_wait_min_avg": 2.7
+  }
+}

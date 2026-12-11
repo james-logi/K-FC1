@@ -1,0 +1,104 @@
+{
+  "batch": "round2",
+  "base": {
+    "scenario": "S2",
+    "splicer": true,
+    "staff_night": 1,
+    "wip": 14,
+    "policy": {
+      "preempt_hours": [
+        19
+      ],
+      "preempt_roll_frac": 0.9,
+      "preempt_pad_frac": 0.5
+    }
+  },
+  "alternatives": [
+    {
+      "name": "R2_B1_combo_wip14",
+      "desc": "조합안 + WIP 14"
+    },
+    {
+      "name": "R2_B2_realloc_L3",
+      "desc": "조합안 + WIP 14 + bag 재배분 S4/M3/L3 (P10 S→L)",
+      "stations": {
+        "P02": "S",
+        "P04": "M",
+        "P06": "S",
+        "P08": "L",
+        "P10": "L",
+        "P12": "M",
+        "P14": "S",
+        "P16": "L",
+        "P18": "S",
+        "P20": "M"
+      }
+    },
+    {
+      "name": "R2_B3_st12",
+      "desc": "조합안 + WIP 14 + 스테이션 12대 S5/M4/L3 (P11:L, P15:M 추가)",
+      "stations": {
+        "P02": "S",
+        "P04": "M",
+        "P06": "S",
+        "P08": "L",
+        "P10": "S",
+        "P11": "L",
+        "P12": "M",
+        "P14": "S",
+        "P15": "M",
+        "P16": "L",
+        "P18": "S",
+        "P20": "M"
+      }
+    },
+    {
+      "name": "R2_B4_st12_rb150",
+      "desc": "B3 + 로봇 150대(증설비 상쇄)",
+      "n_robots": 150,
+      "stations": {
+        "P02": "S",
+        "P04": "M",
+        "P06": "S",
+        "P08": "L",
+        "P10": "S",
+        "P11": "L",
+        "P12": "M",
+        "P14": "S",
+        "P15": "M",
+        "P16": "L",
+        "P18": "S",
+        "P20": "M"
+      }
+    },
+    {
+      "name": "R2_B5_unmanned",
+      "desc": "야간 무인 유지: 스플라이서 + 선제 교체 + WIP 14 (야간 0명)",
+      "staff_night": 0
+    },
+    {
+      "name": "R2_B6_unmanned_st12",
+      "desc": "야간 무인 + 스테이션 12대",
+      "staff_night": 0,
+      "stations": {
+        "P02": "S",
+        "P04": "M",
+        "P06": "S",
+        "P08": "L",
+        "P10": "S",
+        "P11": "L",
+        "P12": "M",
+        "P14": "S",
+        "P15": "M",
+        "P16": "L",
+        "P18": "S",
+        "P20": "M"
+      }
+    },
+    {
+      "name": "R2_B7_gripper",
+      "desc": "조합안 + WIP 14 + 그리퍼 업그레이드",
+      "gripper": true
+    }
+  ]
+}

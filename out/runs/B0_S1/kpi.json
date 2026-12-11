@@ -1,0 +1,114 @@
+{
+  "name": "B0_S1",
+  "scenario": "S1",
+  "orders": 295400,
+  "on_time_pct_week": 98.9,
+  "late_orders": 3220,
+  "exceptions": 296,
+  "days": {
+    "11/09": {
+      "on_time_pct": 100.0,
+      "W4_on_time_pct": 99.9,
+      "last_done": "11/10 08:06"
+    },
+    "11/10": {
+      "on_time_pct": 100.0,
+      "W4_on_time_pct": 99.9,
+      "last_done": "11/11 08:18"
+    },
+    "11/11": {
+      "on_time_pct": 96.3,
+      "W4_on_time_pct": 86.1,
+      "last_done": "11/12 08:48"
+    },
+    "11/12": {
+      "on_time_pct": 100.0,
+      "W4_on_time_pct": 99.9,
+      "last_done": "11/13 08:30"
+    },
+    "11/13": {
+      "on_time_pct": 100.0,
+      "W4_on_time_pct": 99.9,
+      "last_done": "11/14 08:15"
+    },
+    "11/14": {
+      "on_time_pct": 100.0,
+      "W4_on_time_pct": 99.9,
+      "last_done": "11/15 08:18"
+    },
+    "11/15": {
+      "on_time_pct": 100.0,
+      "W4_on_time_pct": 99.9,
+      "last_done": "11/16 08:15"
+    }
+  },
+  "peak_window_1111": {
+    "window": "11/11 12:00~16:00",
+    "units": 18160,
+    "station_effective_uph": 454.0,
+    "arm_pct": {
+      "가동": 79.7,
+      "공급대기": 20.3,
+      "bag대기": 0.0,
+      "정지": 0.0
+    },
+    "robot_pct": {
+      "작업": 51.0,
+      "충전": 4.5,
+      "유휴": 44.4,
+      "고장": 0.0
+    },
+    "charger_util_pct": 47.8,
+    "station_queue_avg": {
+      "P02": 0.79,
+      "P04": 1.32,
+      "P06": 0.72,
+      "P08": 3.44,
+      "P10": 0.7,
+      "P12": 1.2,
+      "P14": 0.79,
+      "P16": 3.44,
+      "P18": 0.73,
+      "P20": 1.29
+    }
+  },
+  "last_order_done": "11/16 08:15",
+  "staff_jobs": 296,
+  "capex": {
+    "rack_bins": 143.0,
+    "robots": 153.0,
+    "stations": 83.0,
+    "chargers": 3.2,
+    "options": 0,
+    "hw_total": 382.2,
+    "sw_integration": 45.86,
+    "capex": 428.1,
+    "within_phase1_limit": true
+  },
+  "events": 2525532,
+  "elapsed_s": 142.9,
+  "s2": {
+    "4-3_night_stop_station_hours": {
+      "롤": 0.0,
+      "잼": 0.0,
+      "로봇팔고장": 0.0,
+      "패드": 0.0
+    },
+    "stop_station_hours_all": {
+      "롤": 0.0,
+      "잼": 0.0,
+      "로봇팔고장": 0.0,
+      "패드": 0.0
+    },
+    "4-4_exceptions_per_day": 42.3,
+    "4-4_interventions_per_day": 42.3,
+    "night_interventions_per_day": 20.7,
+    "interventions_by_job": {
+      "예외 주문 수작업 완결": {
+        "야간": 145,
+        "주간": 151
+      }
+    },
+    "staff_wait_min_avg": 227.4
+  }
+}

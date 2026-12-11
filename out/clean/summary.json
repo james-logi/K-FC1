@@ -1,0 +1,90 @@
+{
+  "1-1_valid_orders": 383858,
+  "1-2_automatable_pct": 77.0,
+  "1-3_na_reasons_pct_of_valid": {
+    "bag 초과(적층)": 13.7,
+    "파손주의": 4.1,
+    "상품중량>3kg": 1.9,
+    "상품 L bag 초과": 1.6,
+    "마스터결측": 1.0,
+    "주문중량>5kg": 0.5,
+    "최장변>450mm": 0.1,
+    "SKU미등록": 0.1,
+    "가용빈없음": 0.1
+  },
+  "1-4_bag_mix_pct": {
+    "S": 49.3,
+    "M": 31.3,
+    "L": 19.4
+  },
+  "1-5_1111_automatable_orders_units": [
+    86207,
+    115374
+  ],
+  "1-6_defect_types": 19,
+  "2-1_travel_match": "40/40",
+  "2-2_bag_match": "32/32",
+  "daily_automatable": {
+    "11/09": {
+      "orders": 36936,
+      "units": 48793
+    },
+    "11/10": {
+      "orders": 35517,
+      "units": 47203
+    },
+    "11/11": {
+      "orders": 86207,
+      "units": 115374
+    },
+    "11/12": {
+      "orders": 40029,
+      "units": 52959
+    },
+    "11/13": {
+      "orders": 34136,
+      "units": 45158
+    },
+    "11/14": {
+      "orders": 30427,
+      "units": 40169
+    },
+    "11/15": {
+      "orders": 32148,
+      "units": 42436
+    }
+  },
+  "wave_1111_orders": {
+    "W1": 21545,
+    "W2": 26385,
+    "W3": 21722,
+    "W4": 16555
+  },
+  "processing": {
+    "raw_lines": 591570,
+    "raw_orders": 393700,
+    "cancelled_orders": 9842,
+    "orders_lost_by_zero_qty": 0,
+    "valid_orders": 383858,
+    "valid_lines": 573901
+  },
+  "policy": {
+    "sku_keep": "latest",
+    "cm_max_dim_mm": 60.0,
+    "kg_max_weight": 5.0,
+    "fragile_blank_as": "Y",
+    "zero_qty": "drop_line",
+    "require_usable_bin": true,
+    "dup_location_keep": "first",
+    "poc_exclude_windows": [
+      [
+        "2026-10-14",
+        "00:00",
+        "14:00"
+      ]
+    ],
+    "poc_recover_blank_result": true,
+    "poc_time_min_s": 0.05,
+    "poc_time_max_s": 10.0
+  }
+}
