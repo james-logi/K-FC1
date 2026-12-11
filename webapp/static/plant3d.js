@@ -35,10 +35,15 @@ const PLX = j => 57 + j * 8;                               // 포장 라인 간�
 const desk = k => { const j = Math.floor(k / 20), side = (k % 20) < 10 ? -1 : 1, idx = k % 10;
   return { j, side, x: PLX(j) + side * 1.5, z: -7.0 - idx * 1.6, wx: PLX(j) + side * 2.45, tx: PLX(j) + side * 3.4 }; };
 // 수작업 라인
-// 수작업 포장: 마지막 포장 라인 동쪽 빈 공간에 3.4 m 간격 열 × 10행 — 공간보다 많으면 일부만 표시(라벨에 실제 대수)
-const NAX0 = BAG ? 56.4 : 57 + (NPL - 1) * 8 + 5.4, NACOL = Math.max(1, Math.floor((EAST - 0.8 - NAX0) / 3.4) + 1);
-const NNA = Math.min(P.na_stations, NACOL * 10);
-const naPos = i => [NAX0 + (i % NACOL) * 3.4, -5 - Math.floor(i / NACOL) * 1.7];
+// 수작업 포장: 양면 작업 라인 — 가운데 반출 컨베이어 1줄, 양쪽 작업대 10대씩(라인당 20대), 라인 간격 6 m
+// 반출 컨베이어는 출고 집하선(COL_Z)으로 바로 합류 — 공간보다 많으면 일부만 표시(라벨에 실제 대수)
+const NAX0 = BAG ? 57.6 : 57 + (NPL - 1) * 8 + 6.6, NA_PER = 20, NA_LP = 6.0, NA_PITCH = 1.6;
+const NALINES = Math.max(1, Math.min(Math.ceil(P.na_stations / NA_PER), Math.floor((EAST - 3 - NAX0) / NA_LP) + 1));
+const NNA = Math.min(P.na_stations, NALINES * NA_PER);
+const naLine = i => Math.floor(i / NA_PER), naSide = i => (i % NA_PER) % 2 ? 1 : -1;
+const naTX = c => NAX0 + c * NA_LP;                                     // 라인 c의 반출 컨베이어 x
+const naPos = i => [naTX(naLine(i)) + naSide(i) * 1.0, -5 - Math.floor((i % NA_PER) / 2) * NA_PITCH];
+const NACOL = Math.min(NALINES, Math.ceil(NNA / NA_PER));
 // 팔레타이징
 const NP = Math.max(1, P.n_pal || P.zones.sortation.units), R_ROUTES = P.routes;
 const TOTE = !!P.tote_flow, TCAP = P.tote_capacity || 10, TPP = P.totes_per_pallet || 20;   // 권역 출고 토트 흐름
@@ -358,13 +363,15 @@ for (let k = 0; k < ND; k++) {
 }
 if (!BAG) label("④' 포장대 — 작업자 검수 · 박스 포장", PLX(0) + 6, 4.5, -4.6, "zone");
 const naTables = [];
-for (let i = 0; i < NNA; i++) { const [x, z] = naPos(i); box(1.4, 0.06, 0.9, M.tableTop, x, 0.92, z); box(1.3, 0.88, 0.8, M.table, x, 0.44, z);
-  const it = BAG ? box(0.38, 0.1, 0.5, M.poly, x, 1.0, z) : box(0.35, 0.25, 0.3, M.carton, x, 1.08, z); it.visible = false;
-  const w = personMesh(); w.position.set(x, 0, z + 0.75); w.rotation.y = Math.PI; w.visible = false; naTables.push({ x, z, it, w }); }
-const naTX = c => NAX0 + c * 3.4 + 1.3;
-for (let c = 0; c < Math.min(NACOL, NNA); c++) conveyor([[naTX(c), -4.2], [naTX(c), COL_Z]], CONV_Y, 0.45, "belt");
+for (let i = 0; i < NNA; i++) { const [x, z] = naPos(i), sd = naSide(i);
+  box(0.9, 0.06, 1.4, M.tableTop, x, 0.92, z); box(0.8, 0.88, 1.3, M.table, x, 0.44, z);
+  const it = BAG ? box(0.5, 0.1, 0.38, M.poly, x, 1.0, z) : box(0.3, 0.25, 0.35, M.carton, x, 1.08, z); it.visible = false;
+  const rot = sd > 0 ? -Math.PI / 2 : Math.PI / 2;                     // 작업자는 바깥쪽에서 컨베이어를 향해 작업
+  const w = personMesh(); w.position.set(x + sd * 0.85, 0, z); w.rotation.y = rot; w.visible = false; naTables.push({ x, z, it, w, rot }); }
+for (let c = 0; c < NACOL; c++) conveyor([[naTX(c), -4.2], [naTX(c), COL_Z]], CONV_Y, 0.45, "belt");
 if (NNA && BAG) {          // 예외 처리 구역: 울타리·바닥색으로 무인 구역과 분리
-  const x0 = NAX0 - 1.3, x1 = NAX0 + (Math.min(NACOL, NNA) - 1) * 3.4 + 2.0, z1 = -3.3, z0 = naPos(NNA - 1)[1] - 1.3;
+  const zMin = Math.min(...[...Array(NNA).keys()].map(i => naPos(i)[1]));
+  const x0 = naTX(0) - 2.6, x1 = naTX(NACOL - 1) + 2.6, z1 = -3.3, z0 = zMin - 1.3;
   stripe((x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0, mat(0xf3e3c3, 0.9, 0));
   for (const [cx, cz, w, d] of [[(x0 + x1) / 2, z1, x1 - x0, 0.05], [(x0 + x1) / 2, z0, x1 - x0, 0.05], [x0, (z0 + z1) / 2, 0.05, z1 - z0]])
     box(w, 1.4, d, M.fence, cx, 0.7, cz, scene, false);
@@ -730,7 +737,7 @@ const TURN = new Lane([[LOOP_E - 2.2, 1.0, RED_Z], [LOOP_E - 1.0, 1.0, RET_Z]], 
 const RET_TURN = RET.at(LOOP_E - 1.0, RET_Z);
 const CY = CONV_Y + 0.02;
 const TK = [...Array(NPL).keys()].map(j => [-1, 1].map(s => new Lane([[PLX(j) + s * 3.4, CY, -6.4], [PLX(j) + s * 3.4, CY, COL_Z]], 0.9, 0.6)));
-const TKN = [...Array(Math.min(NACOL, NNA)).keys()].map(c => new Lane([[naTX(c), CY, -4.2], [naTX(c), CY, COL_Z]], 0.9, 0.6));
+const TKN = [...Array(NNA ? NACOL : 0).keys()].map(c => new Lane([[naTX(c), CY, -4.2], [naTX(c), CY, COL_Z]], 0.9, 0.6));
 const COL = new Lane([[OUT_E, CY, COL_Z], [BR_IN_X, CY, COL_Z], [BR_IN_X, CY, BR_EDGE_Z]], 1.2, 0.6);
 const BAGL = new Lane([[BAG_W, CY, BAG_Z], [BAG_E, CY, BAG_Z], [BAG_E, CY, COL_Z]], 1.5, 0.55);   // 폴리백 출고 컨베이어
 const OUT = new Lane([[BR_OUT_X, CY, BR_EDGE_Z], [BR_OUT_X, CY, OUT_Z], [OUT_E, CY, OUT_Z]], 1.2, 0.6);
@@ -823,7 +830,7 @@ for (const b of byKind("bag")) {
       { lane: COL, d0: COL.at(BAG_E, COL_Z), d1: COL.len }, ...outLegs(order, k)], { p0, sz, cell: k, route, onDone: boxPicked })); continue; }
   if (src === -2 && desks[slot]) { const dk = desks[slot]; p0 = [dk.x + dk.side * 0.05, 0.95, dk.z - 0.15]; tx = dk.tx; off = [tx, CY, dk.z];
     tk = TK[dk.j][dk.side > 0 ? 1 : 0]; d0 = -6.4 - dk.z; }
-  else { if (!TKN.length) continue; const sl = Math.max(0, slot) % NNA, [x, z] = naPos(sl), c = sl % NACOL; p0 = [x, 0.95, z]; tx = naTX(c); off = [tx, CY, z]; tk = TKN[c]; d0 = -4.2 - z; }
+  else { if (!TKN.length) continue; const sl = Math.max(0, slot) % NNA, [x, z] = naPos(sl), c = naLine(sl); p0 = [x, 0.95, z]; tx = naTX(c); off = [tx, CY, z]; tk = TKN[c]; d0 = -4.2 - z; }
   const legs = [{ off, v: 0.8 }, { lane: tk, d0, d1: tk.len }, { lane: COL, d0: COL.at(tx, COL_Z), d1: COL.len }, ...outLegs(order, k)];
   boxItems.push(mkItem("box", tb, legs, { p0, sz, cell: k, route, onDone: boxPicked }));
 }
@@ -1226,7 +1233,7 @@ function updateDesks(t) {
     d.bx.visible = on && f >= 0.45; if (d.bx.visible) d.bx.position.x = d.x + d.side * (0.05 - (f > 0.85 ? (f - 0.85) / 0.15 * 0.5 : 0)) ; });
   const naAct = Math.min(NNA, shiftDay(t) ? P.na_staff_day : P.na_staff_night);
   naTables.forEach((n, i) => { n.w.visible = i < naAct; const rs = naRecs[i] || []; const j = findSeg(rs, t), on = j >= 0 && t < rs[j][1];
-    const f = on ? (t - rs[j][0]) / (rs[j][1] - rs[j][0]) : 0; n.it.visible = on && f > 0.4; poseWorker(n.w, f, on, t, i + 500, Math.PI); });
+    const f = on ? (t - rs[j][0]) / (rs[j][1] - rs[j][0]) : 0; n.it.visible = on && f > 0.4; poseWorker(n.w, f, on, t, i + 500, n.rot); });
 }
 const palFill = new Map();
 function updateBoxes(t) {
@@ -1511,8 +1518,8 @@ const TOUR = [
     p: [[5, 5.2, -8.8], [17, 5.2, -8.8]], t: [[6, 0.8, -2.4], [18, 0.8, -2.4]],
     body: `포장 셀 ${nb(NS)}곳 (폴리백 S ${nb(bagN("S"))} · M ${nb(bagN("M"))} · L ${nb(bagN("L"))}). AGV가 블루 토트를 셀에 도킹하면 피스피킹 로봇이 주문 상품을 집어 오토배거의 폴리백에 바로 투입. 주문 상품이 다 담기면 실링·송장 부착(4.5초) 후 출고 컨베이어로 배출 — 작업자 없음.` },
   { n: "④ 포장 → 출고", title: "폴리백 출고 컨베이어 → 집하", dur: 9, spd: 5,
-    p: [[34, 13, -15], [64, 15, -19]], t: [[44, 0.5, -4], [BAG_E, 0.5, -15]],
-    body: `셀마다 나온 폴리백은 출고 컨베이어 한 줄로 합류해 ⑤ 출고 처리로 이동. 로봇 취급 한계를 넘는 자동화 불가 주문(파손주의·3 kg 초과·대형)만 울타리로 분리한 예외 처리 구역에서 작업자가 폴리백으로 포장(${nb(P.na_stations)}대).` },
+    p: [[34, 13, -15], [NAX0 + 15, 17, -21]], t: [[44, 0.5, -4], [NAX0 + 1, 0.5, -12]],
+    body: `셀마다 나온 폴리백은 출고 컨베이어 한 줄로 합류해 ⑤ 출고 처리로 이동. 로봇 취급 한계를 넘는 자동화 불가 주문(파손주의·3 kg 초과·대형)만 울타리로 분리한 예외 처리 구역에서 작업자가 폴리백으로 포장 — 양면 작업 라인(작업대 ${nb(P.na_stations)}대, 반출 컨베이어로 집하선 직결).` },
   ] : [
   { n: "④ 피킹", title: "블루 토트 → 피스피킹 → 레드 토트", dur: 11, spd: 2,
     p: [[6, 4.2, -8.5], [22, 4.2, -8.5]], t: [[6, 1, -1.5], [22, 1, -1.5]],
